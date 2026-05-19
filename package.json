@@ -1,7 +1,7 @@
 {
   "name": "cyberguard-backend",
   "version": "1.0.0",
-  "description": "CyberGuard backend API — user authentication and result persistence",
+  "description": "CyberGuard backend API \u2014 user authentication and result persistence",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -15,6 +15,6 @@
     "jsonwebtoken": "^9.0.2"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0 <21.0.0"
   }
 }
