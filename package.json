@@ -1,11 +1,12 @@
 {
   "name": "cyberguard-backend",
   "version": "1.0.0",
-  "description": "CyberGuard backend API \u2014 user authentication and result persistence",
+  "description": "CyberGuard backend API, user authentication and result persistence",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "build": "npm rebuild better-sqlite3"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

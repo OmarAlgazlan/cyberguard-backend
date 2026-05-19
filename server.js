@@ -1,4 +1,3 @@
-// ═══════════════════════════════════════════════════════════════
 // CyberGuard Backend API
 // Node.js + Express + SQLite + bcryptjs + JWT
 //
@@ -29,7 +28,6 @@
 // 4. CORS: configured to accept requests from the GitHub Pages
 //    frontend origin only, preventing other websites from making
 //    authenticated requests to the API on behalf of users.
-// ═══════════════════════════════════════════════════════════════
 
 const express    = require('express');
 const bcrypt     = require('bcryptjs');
@@ -42,7 +40,7 @@ const app  = express();
 const PORT = process.env.PORT || 3000;
 const JWT_SECRET = process.env.JWT_SECRET || 'cyberguard-dev-secret-change-in-production';
 
-// ── Database initialisation ─────────────────────────────────────
+// Database initialisation
 const db = new Database(path.join(__dirname, 'cyberguard.db'));
 
 // Enable WAL mode for better concurrent read performance
@@ -81,11 +79,11 @@ db.exec(`
   );
 `);
 
-// ── Middleware ──────────────────────────────────────────────────
+// Middleware
 app.use(cors({
   origin: [
-    'https://omargh.github.io',     // GitHub Pages frontend
-    'http://localhost:5500',         // Local development (Live Server)
+    'https://omaralgazlan.github.io',   // GitHub Pages frontend (corrected username)
+    'http://localhost:5500',             // Local development (Live Server)
     'http://127.0.0.1:5500',
     'http://localhost:3000',
   ],
@@ -93,7 +91,7 @@ app.use(cors({
 }));
 app.use(express.json());
 
-// ── JWT authentication middleware ───────────────────────────────
+// JWT authentication middleware
 function authenticate(req, res, next) {
   const header = req.headers.authorization;
   if (!header || !header.startsWith('Bearer ')) {
@@ -108,15 +106,13 @@ function authenticate(req, res, next) {
   }
 }
 
-// ── Helper: generate share token ───────────────────────────────
+// Helper: generate share token
 function generateShareToken() {
   return Math.random().toString(36).substring(2, 10) +
          Math.random().toString(36).substring(2, 10);
 }
 
-// ═══════════════════════════════════════════════════════════════
 // AUTH ROUTES
-// ═══════════════════════════════════════════════════════════════
 
 // POST /api/register
 // Creates a new user account with bcrypt-hashed password.
@@ -212,9 +208,7 @@ app.get('/api/me', authenticate, (req, res) => {
   res.json({ user });
 });
 
-// ═══════════════════════════════════════════════════════════════
 // RESULTS ROUTES
-// ═══════════════════════════════════════════════════════════════
 
 // POST /api/results
 // Saves a completed training session with all module breakdowns.
@@ -337,12 +331,12 @@ app.get('/api/leaderboard', (req, res) => {
   }
 });
 
-// ── Health check ────────────────────────────────────────────────
+// Health check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', service: 'CyberGuard API', timestamp: new Date().toISOString() });
 });
 
-// ── Start server ────────────────────────────────────────────────
+// Start server
 app.listen(PORT, () => {
   console.log(`CyberGuard API running on port ${PORT}`);
 });
